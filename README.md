@@ -1,74 +1,158 @@
-# My application for Grok for Builders
+# Grok for Builders: my application
 
-This repository is a short look at the system I built with Grok Bot for a real community I run every day.
+**I run a real community of Argentine farmers with a team of Grok Bot agents and a Claude-built platform. I want to take the Grok side much further, and tell the Grok team exactly where it works and where it breaks.**
 
-## Who I am
+- Category: **Builder or Creator**
+- Community: [carbos.com.ar](https://carbos.com.ar)
+- X: [@carbosarg](https://x.com/carbosarg)
+- GitHub: [ThomasCarbos](https://github.com/ThomasCarbos)
 
-I am Thomas Augspach, an engineering student at ITBA in Buenos Aires. I am currently on exchange at EMLyon in Lyon, France.
+## The short version
 
-I run the whole digital side of CARBOS.
+- I am Thomas Augspach, an engineering student at ITBA in Buenos Aires, currently on exchange at EMLyon in Lyon, France.
+- I run the whole digital side of CARBOS, a community of Argentine farmers and ranchers who regenerate their land.
+- I built the site, the community platform, the mobile app, and the marketing machine around it.
+- Since late November 2026, a team of Grok Bot agents does the daily operations and X research for it.
+- This is not a demo. It runs every day, for real people, in Spanish, in agriculture.
 
-## What CARBOS is
+## Real traction
 
-[CARBOS](https://carbos.com.ar) is a community of Argentine farmers and ranchers who regenerate their land.
+| What | Number |
+|---|---|
+| Community members | 415 |
+| Instagram followers | About 7,900 |
+| Virtual live event | 78 attendees on average, over 2 hours 8 minutes |
 
-The community has:
+What the community offers:
 
 - Monthly live talks
 - A weekly newsletter called El Mangrullo
 - A grouped soil carbon credit program registered with Verra
 
-Our X account is [@carbosarg](https://x.com/carbosarg).
+Farmers are not early adopters of AI tools. Keeping 78 of them on a live call for more than two hours is the audience I build for.
 
-I built and I run the site, the app, and all marketing.
+## What I built
 
-Traction today:
+### 1. The Grok Bot team (the part I want to grow)
 
-- 415 community members
-- About 7,900 Instagram followers
-- A virtual live event with an average of 78 attendees over 2 hours 8 minutes
+Each bot has its own routine and its own job. They hand work to each other through files and a tracking sheet, so every step can be checked.
 
-## The bot team I built with Grok Bot
+| Bot | What it does | When |
+|---|---|---|
+| **Operations bot** | Takes requests from a shared inbox, numbers them, logs them in a tracking sheet, assigns each one to the right bot, checks that every bot delivered, and flags failures. | Several times a day |
+| **X Radar** | Looks on X for farmers, researchers, and organizations in agriculture and regeneration worth replying to or following. It only suggests. | 4 times a day |
+| **X Replies** | After each post on [@carbosarg](https://x.com/carbosarg), it watches the comments for two hours and drafts replies in chat. | Around each post |
+| **Trends and questions** | Weekly research on what the community and the sector are talking about, and what farmers ask. | Monday |
+| **Competition** | Weekly look at what similar projects in the sector are doing. | Wednesday |
+| **El Mangrullo research** | Collects the week's agriculture and regeneration news for the newsletter. | Saturday |
+| **Doctor bot** | Reads how the other bots behave and fixes their instructions when something fails. | When needed |
 
-I built a team of Grok Bot agents, each with its own routines, to run operations and research for CARBOS.
+Rules that every bot follows:
 
-**Operations bot.** It takes requests from a Google Drive inbox, numbers them, and logs them in a tracking sheet. It assigns each request to the right bot, checks that every bot delivered on its day, and flags failures. It also runs a daily email triage at 8:00.
+- **Human in the loop.** No bot posts, replies, follows, or sends anything for CARBOS without my explicit approval for that specific item. A tap or a generic "send" is not enough.
+- **Sourced facts only.** Every fact comes with a link, an author, and a date. If a bot cannot find a source, it says so.
+- **Clear lanes.** The Grok bots search X and watch comments. They do not write or publish the content. That is the job of the other half of the system.
+- **Nothing is deleted.** Finished requests move to an archive.
+- **Deliveries are documents, not emails.** Each bot leaves a dated document in a shared folder, plus a row in the tracking sheet.
 
-**X Radar.** It runs four times a day. It finds who to reply to and follow on X, in agriculture and regeneration topics. It only suggests. It never follows or replies on its own.
+### 2. The platform built with Claude
 
-**X Replies.** After each [@carbosarg](https://x.com/carbosarg) post, it watches comments for two hours and prepares a reply in chat. Nothing is sent without my explicit approval for that specific reply.
+The rest of the system lives in one private repository, built with Claude Code on a Mac mini. I describe it in words here because the code is private and it holds community data.
 
-**Weekly research bots.**
+**What it is**
 
-- Monday: Trends and farmers' questions
-- Wednesday: Competition
-- Saturday: News for El Mangrullo
+- The community website and a member area: sign-up, profiles, channels, direct messages, live events, and a space for the carbon credit program.
+- A mobile app for iOS and Android, built from the same web code.
+- A database and a serverless backend.
+- A set of cloud agents that run inside the product: one posts events and summaries after an admin confirms, one answers members' questions in the community channels using only what the community already discussed, one reads incoming invoices and proposes the entry for a person to review, and one prepares the weekly newsletter for approval.
 
-**Doctor bot.** It fixes and improves the other bots' instructions.
+**How it is organized**
 
-Deliveries go out as Google Docs in a shared "For Claude" folder. Claude (Anthropic), running on a Mac mini, reads those docs to write and publish content.
+- More than 45 reusable skills. Each one is a written procedure for a repeated job, such as writing a video script, editing a video, building a carousel, preparing the newsletter, running an SEO audit, or publishing to the site.
+- About 24 specialist subagents with defined roles: scriptwriter, editor, reviewers for text and video, data analysts, a security checker, a database agent, and a site builder. Judge agents review work before it reaches me.
+- Scheduled jobs on the Mac mini for the daily numbers, weekly trends, a morning health report, and monthly clean-ups. A cloud fallback takes over if the Mac is off.
+- A memory file and a change log for every area, so any new session starts with the current state and the reasons behind past decisions.
 
-Human in the loop is a hard rule. No bot posts, replies, follows, or sends anything without explicit approval. Every fact needs a link, an author, and a date. If we cannot find a source, we say so.
+**Safety rules built into the workflow**
 
-## How the work flows
+- The live site is production. Changes reach it only through a pull request that I approve. Claude does not push to the main branch or merge.
+- A scanner for personal data must pass before every commit.
+- Agents never ask for or accept passwords or secret keys. Keys are stored by scripts that never print them.
+- The same rule as the Grok team: sourced facts only. A claim without a label does not get written.
+
+The repository has more than 4,000 commits, and changes go through numbered pull requests.
+
+## How Grok and Claude work together
 
 ```mermaid
 flowchart TD
-  A[Drive inbox] --> B[Ops bot]
-  B --> C[Specialized bots]
-  C --> D["Docs in For Claude folder"]
-  C --> E[Tracking sheet]
-  D --> F[Claude]
-  E --> F
-  F --> G[Thomas approves]
-  G --> H[Published]
+  T[Thomas] --> I[Shared inbox]
+  I --> O[Grok Bot: operations bot]
+  O --> R[X Radar]
+  O --> P[X Replies]
+  O --> W[Weekly research bots]
+  D[Doctor bot] -. fixes instructions .-> R
+  D -. fixes instructions .-> P
+  D -. fixes instructions .-> W
+  R --> L[Dated documents and tracking sheet]
+  P --> L
+  W --> L
+  L --> C[Claude: plans, writes, reviews]
+  C --> A{Thomas approves}
+  A -->|yes, for that item| X[Published on X, site, app, newsletter]
+  A -->|no| C
+  X --> M[Community: 415 members]
+  M --> P
 ```
+
+In plain words:
+
+1. Grok finds things: who to talk to, what the sector is saying, what competitors do, which news matters.
+2. Grok hands the result over as a sourced document.
+3. Claude turns it into content and product changes, and reviews them.
+4. I approve each item. Only then does anything go out.
+5. The community reacts, the replies bot watches the comments, and the loop starts again.
+
+I use Grok where it is strongest for this job, which is live X search and watching conversations as they happen. That is the core of the community's outreach.
 
 ## What I would build with Ultra
 
-I want to scale this bot team and go deeper on research without running out of usage. With more capacity I would run tighter checks, improve the weekly briefs, and grow the system under the same approval rules.
+The main limit today is usage. My bots have stopped before because the account ran out of capacity, and routines failed during that time. With Ultra I would:
+
+1. **Run the full research loop without gaps.** Today the weekly research bots and the four daily X runs compete for the same usage. I would add more sources and deeper checks on every claim before it reaches me.
+2. **Build a Spanish-language agriculture listening tool.** Farmers and researchers talk about soil, cover crops, and regeneration on X in Argentine Spanish. I would have Grok Bot track those conversations and prepare a weekly briefing for the community, with every item linked and dated.
+3. **Test Grok Build and the Grok API on real work.** I would try them on the site and app tasks I now do with Claude, and publish an honest comparison: what Grok does better, what it does worse, and where each fits.
+4. **Use the API for community support in Spanish.** I would prototype a helper that answers members' common questions from the community's own material, always with a human review step.
+5. **Open source the pattern.** I would publish a clean, public template of the approval-gated multi-agent setup: the request inbox, the numbering, the delivery format, the checks, and the human approval rule. No community data, only the method.
+6. **Share what I learn in public.** I post about the community on X already, and I would write up what works with Grok Bot in a real business.
+
+Everything stays under the same rules: sourced facts, and nothing sent without my approval.
+
+## Feedback I can give the Grok team
+
+I use a multi-agent Grok setup every day in a non-technical industry, in Spanish. That is a view the team may not get from developers. Specifically:
+
+- **Usage and routines.** What happens when usage runs out in the middle of a scheduled routine, how clearly the user is warned, and how to make routines fail loudly instead of silently.
+- **Agents handing work to agents.** What it takes to make a "head of operations" bot reliably assign, track, and check other bots.
+- **Human approval flows.** Where approval for a single item works well, and where an agent could mistake a tap for a go-ahead.
+- **Language quality.** How Grok handles Argentine Spanish with voseo and farming vocabulary, and where it slips into neutral or corporate Spanish.
+- **Non-developer onboarding.** What a farmer-facing team needs to get value from agents without writing code.
+
+I can also test new models and features early, on real daily work, and report back with specifics.
+
+## What is public and what is private
+
+Public and easy to verify:
+
+- The community: [carbos.com.ar](https://carbos.com.ar)
+- The X account: [@carbosarg](https://x.com/carbosarg)
+- This write-up
+
+Private, and described here only in words: the platform repository, the bots' instructions, and all community and personal data. I keep them private on purpose, because they hold member information.
 
 ## Links
 
 - [carbos.com.ar](https://carbos.com.ar)
 - [x.com/carbosarg](https://x.com/carbosarg)
+- [github.com/ThomasCarbos](https://github.com/ThomasCarbos)
+
